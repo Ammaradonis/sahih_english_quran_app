@@ -1,0 +1,24 @@
+{
+  "name": "noble-quran-immersive",
+  "version": "1.1.0",
+  "description": "A hyper-sensational, immersive reading experience for the Sahih International translation of the Quran.",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "keywords": [
+    "quran",
+    "sahih",
+    "immersive",
+    "reading",
+    "ui",
+    "netlify"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
