@@ -22,6 +22,8 @@ const requiredPaths = [
     "src/utils",
     "src/utils/app.js",
     "src/utils/tone.js",
+    "manifest.webmanifest",
+    "sw.js",
     "index.html",
     "package.json",
     "README.md",

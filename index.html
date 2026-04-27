@@ -3,17 +3,39 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="The Noble Quran — Sahih International. A hyper-immersive, visually amplified reading experience." />
-    <meta name="theme-color" content="#0A0618" />
-    <title>The Noble Quran · Sahih International</title>
+    <meta name="description" content="The Noble Quran in English by Sahih International, presented as a searchable, bookmarkable, printable, offline-ready reading experience." />
+    <meta id="themeColor" name="theme-color" content="#0A0618" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Noble Quran" />
+    <title>The Noble Quran · Sahih International Reader</title>
     <link rel="icon" href="public/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="src/styles/main.css" />
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Book",
+            "name": "The Noble Quran",
+            "inLanguage": "en",
+            "bookFormat": "https://schema.org/EBook",
+            "author": {
+                "@type": "Organization",
+                "name": "Sahih International"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "Sahih International"
+            },
+            "about": "An English reading edition of the Quran with surah and verse navigation."
+        }
+    </script>
 </head>
-<body>
+<body data-theme="night">
     <div id="backgroundMount"></div>
+    <a class="skip-link" href="#quran">Skip to Quran text</a>
 
     <header class="site-header">
         <div class="brand">
@@ -26,7 +48,10 @@
         </div>
         <nav class="site-nav" aria-label="Primary">
             <a href="#toc" class="nav-btn" aria-label="Jump to Table of Contents">Contents</a>
+            <button id="openSearch" class="nav-btn" type="button" aria-label="Open Search">Search</button>
             <button id="openIndex" class="nav-btn" type="button" aria-label="Open Surah Index">Index</button>
+            <button id="toggleReading" class="nav-btn" type="button" aria-label="Toggle Reading Mode">Reading</button>
+            <button id="toggleTheme" class="nav-btn" type="button" aria-label="Toggle Theme">Theme</button>
             <button id="toggleFocus" class="nav-btn" type="button" aria-label="Toggle Focus Mode">Focus</button>
         </nav>
         <div id="headerProgress" class="header-progress" aria-hidden="true"><span></span></div>
@@ -38,17 +63,51 @@
             <h2 class="sidebar-title">Surahs</h2>
         </div>
         <ol id="sidebarList" class="sidebar-list"></ol>
+        <div class="sidebar-footer">
+            <button id="sidebarBackTop" class="nav-btn" type="button" aria-label="Back to Top">Top</button>
+        </div>
     </aside>
 
     <div id="drawerScrim" class="drawer-scrim" hidden></div>
 
+    <aside id="searchPanel" class="utility-panel search-panel" aria-hidden="true">
+        <div class="index-header">
+            <h2>Search</h2>
+            <button id="closeSearch" class="nav-btn" type="button" aria-label="Close Search">Close</button>
+        </div>
+        <div class="panel-body">
+            <label class="search-field" for="searchInput">
+                <span class="sr-only">Search the Quran text</span>
+                <input id="searchInput" type="search" placeholder="Search verses, surah names, or 2:255" autocomplete="off" spellcheck="false" />
+            </label>
+            <p id="searchStatus" class="panel-status" aria-live="polite">Type to search across all verses.</p>
+            <ol id="searchResults" class="result-list"></ol>
+        </div>
+    </aside>
+
     <aside id="surahIndex" class="surah-index" aria-hidden="true">
         <div class="index-header">
-            <h2>Surahs</h2>
+            <h2>Library</h2>
             <button id="closeIndex" class="nav-btn" type="button" aria-label="Close Surah Index">Close</button>
         </div>
+        <section class="drawer-section" aria-labelledby="bookmarkHeading">
+            <div class="drawer-section-header">
+                <h3 id="bookmarkHeading">Bookmarks</h3>
+            </div>
+            <ol id="bookmarkList" class="bookmark-list"></ol>
+        </section>
         <ol id="surahList" class="surah-list"></ol>
     </aside>
+
+    <div id="continueBanner" class="continue-banner" hidden>
+        <p id="continueLabel" class="continue-label"></p>
+        <div class="continue-actions">
+            <button id="continueBtn" class="nav-btn" type="button" aria-label="Resume Reading">Resume</button>
+            <button id="dismissContinue" class="nav-btn nav-btn-subtle" type="button" aria-label="Dismiss Continue Reading">Dismiss</button>
+        </div>
+    </div>
+
+    <div id="scrollRail" class="scroll-rail" aria-hidden="true"><span></span></div>
 
     <main id="app" class="app">
         <section class="hero">
@@ -73,6 +132,10 @@
             <p>Translation: Sahih International. Verse text remains exactly as provided in the source dataset.</p>
         </footer>
     </main>
+
+    <div class="floating-tools" aria-label="Reader tools">
+        <button id="backToTop" class="tool-btn" type="button" aria-label="Back to Top" title="Back to top">↑</button>
+    </div>
 
     <div id="loader" class="loader" aria-live="polite">
         <div class="loader-ring"></div>

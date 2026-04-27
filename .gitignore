@@ -1,0 +1,5 @@
+﻿node_modules/
+.tmp-chrome-profile/
+.tmp-browser-server.pid
+*.dmp
+.env

@@ -13,7 +13,8 @@ const mimeTypes = {
     ".json": "application/json; charset=utf-8",
     ".mjs": "application/javascript; charset=utf-8",
     ".svg": "image/svg+xml",
-    ".txt": "text/plain; charset=utf-8"
+    ".txt": "text/plain; charset=utf-8",
+    ".webmanifest": "application/manifest+json; charset=utf-8"
 };
 
 function resolvePath(urlPath) {

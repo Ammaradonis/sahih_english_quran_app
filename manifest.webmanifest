@@ -1,0 +1,17 @@
+{
+  "name": "The Noble Quran Reader",
+  "short_name": "Quran Reader",
+  "description": "A searchable, bookmarkable, offline-capable reader for the Sahih International English translation of the Quran.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0618",
+  "theme_color": "#0A0618",
+  "icons": [
+    {
+      "src": "public/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
